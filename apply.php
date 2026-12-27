@@ -7,8 +7,13 @@ $title='Apply'.($job?': '.$job['title']:'');$sub='Submit your application and re
 <?php if($job): ?>
 <div class="job-apply-banner">
     <div style="font-size:12px; text-transform:uppercase; font-weight:600; letter-spacing:0.5px; opacity:0.85;">Applying for position</div>
-    <div style="font-size:20px; font-weight:700; color:#c2410c; margin:4px 0;"><?=e($job['title'])?></div>
-    <div style="font-size:14px;"><?=e($job['location'])?> &middot; <?=e($job['job_type'])?> &middot; <?=e($job['category'])?></div>
+    <div style="font-size:20px; font-weight:700; color:#c2410c; margin:4px 0;">
+        <a href="job-detail.php?id=<?= (int)$job['id'] ?>" style="color:inherit; text-decoration:none;"><?=e($job['title'])?></a>
+    </div>
+    <div style="font-size:14px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <span><?=e($job['location'])?> &middot; <?=e($job['job_type'])?> &middot; <?=e($job['category'])?></span>
+        <a href="job-detail.php?id=<?= (int)$job['id'] ?>" style="color:#c2410c; font-weight:600; text-decoration:underline;">View Full Job Description →</a>
+    </div>
 </div>
 <?php endif; ?>
 <form class="f" method="post" enctype="multipart/form-data" data-validate><?=csrf()?><input class="hp" name="website" tabindex="-1" autocomplete="off">

@@ -127,10 +127,12 @@ $toIndex   = min($offset + $perPage, $totalJobs);
     <?php else: ?>
         <div style="display:flex; flex-direction:column; gap:18px;">
             <?php foreach ($jobs as $j): ?>
-                <div class="job" style="margin-bottom:0;">
-                    <div>
+                <div class="job job-clickable" style="margin-bottom:0;" onclick="if(!event.target.closest('a,button')){ window.location.href='job-detail.php?id=<?= (int)$j['id'] ?>'; }">
+                    <div style="flex:1;">
                         <h3 style="margin:0 0 8px; font-size:20px; color:var(--n);">
-                            <?= e($j['title']) ?>
+                            <a href="job-detail.php?id=<?= (int)$j['id'] ?>" class="job-title-link">
+                                <?= e($j['title']) ?>
+                            </a>
                         </h3>
                         <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
                             <?php if (!empty($j['category'])): ?>
@@ -148,10 +150,12 @@ $toIndex   = min($offset + $perPage, $totalJobs);
                         </div>
                         <p style="margin:0; color:#5b6475; font-size:14px; line-height:1.6;">
                             <?= e(mb_strimwidth(strip_tags($j['description']), 0, 180, '...')) ?>
+                            <a href="job-detail.php?id=<?= (int)$j['id'] ?>" style="color:var(--o); font-weight:600; text-decoration:none; margin-left:4px;">Read more ➔</a>
                         </p>
                     </div>
-                    <div style="flex-shrink:0;">
-                        <a class="btn sm" href="apply.php?id=<?= $j['id'] ?>" style="white-space:nowrap;">Apply Now ➔</a>
+                    <div class="job-actions">
+                        <a class="btn sm alt" href="job-detail.php?id=<?= (int)$j['id'] ?>">View Details</a>
+                        <a class="btn sm" href="apply.php?id=<?= (int)$j['id'] ?>">Apply Now ➔</a>
                     </div>
                 </div>
             <?php endforeach; ?>

@@ -213,6 +213,16 @@
         width: 100%;
         text-align: center;
     }
+    .job-actions {
+        width: 100%;
+        flex-direction: column;
+    }
+    .job-actions .btn {
+        width: 100%;
+    }
+    .job-detail-card {
+        padding: 24px 20px !important;
+    }
     
     /* Public & Admin Forms */
     .f, .at {

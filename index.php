@@ -148,10 +148,14 @@ $latest_blogs=db()->query("SELECT * FROM blogs WHERE status='published' ORDER BY
 <!-- Latest Openings Section -->
 <section class="s bg"><div class="wrap"><h2 class="t">Latest Openings</h2>
 <?php foreach($jobs as $j): ?>
-<div class="job">
-<div><h3 style="margin:0; margin-bottom:8px;"><?=e($j['title'])?></h3>
+<div class="job job-clickable" onclick="if(!event.target.closest('a,button')){ window.location.href='job-detail.php?id=<?= (int)$j['id'] ?>'; }">
+<div><h3 style="margin:0; margin-bottom:8px;"><a href="job-detail.php?id=<?= (int)$j['id'] ?>" class="job-title-link"><?=e($j['title'])?></a></h3>
 <span class="tag"><?=e($j['category'])?></span><span class="tag">📍 <?=e($j['location'])?></span><span class="tag">💼 <?=e($j['job_type'])?></span>
-</div><a class="btn sm" href="apply.php?id=<?=$j['id']?>">Apply Now</a>
+</div>
+<div class="job-actions">
+<a class="btn sm alt" href="job-detail.php?id=<?= (int)$j['id'] ?>">View Details</a>
+<a class="btn sm" href="apply.php?id=<?=$j['id']?>">Apply Now</a>
+</div>
 </div>
 <?php endforeach; ?>
 <p style="text-align:center; margin-top:40px;"><a class="btn alt" style="background:#fff; color:var(--o) !important; border-color:var(--o);" href="jobs.php">View All Jobs</a></p>

@@ -158,14 +158,17 @@ function render_service_content($text) {
                     </div>
                     <div style="display:flex; flex-direction:column; gap:12px;">
                         <?php foreach($related_jobs as $j): ?>
-                        <div class="job" style="margin:0; padding:18px 20px;">
+                        <div class="job job-clickable" style="margin:0; padding:18px 20px;" onclick="if(!event.target.closest('a,button')){ window.location.href='job-detail.php?id=<?= (int)$j['id'] ?>'; }">
                             <div>
-                                <h4 style="margin:0 0 6px; font-size:17px;"><?= e($j['title']) ?></h4>
+                                <h4 style="margin:0 0 6px; font-size:17px;"><a href="job-detail.php?id=<?= (int)$j['id'] ?>" class="job-title-link"><?= e($j['title']) ?></a></h4>
                                 <span class="tag"><?= e($j['location']) ?></span>
                                 <span class="tag"><?= e($j['experience']) ?></span>
                                 <span class="tag" style="background:#e0f2fe; color:#0369a1;"><?= e($j['job_type']) ?></span>
                             </div>
-                            <a class="btn sm" href="apply.php?id=<?= $j['id'] ?>">Apply Now</a>
+                            <div class="job-actions">
+                                <a class="btn sm alt" href="job-detail.php?id=<?= (int)$j['id'] ?>">View Details</a>
+                                <a class="btn sm" href="apply.php?id=<?= $j['id'] ?>">Apply Now</a>
+                            </div>
                         </div>
                         <?php endforeach; ?>
                     </div>

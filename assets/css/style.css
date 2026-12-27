@@ -419,6 +419,28 @@ h2.t:after {
     margin: 0;
     font-weight: 600;
 }
+.job-title-link {
+    color: var(--n);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+.job-title-link:hover {
+    color: var(--o);
+}
+.job-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+}
+.job-actions .btn {
+    margin: 0;
+    white-space: nowrap;
+}
+.job-clickable {
+    cursor: pointer;
+}
 .tag {
     display: inline-block;
     background: #fff7ed;
